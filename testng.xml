@@ -12,6 +12,7 @@
             <class name="tests.AccountsTest"/>
             <class name="tests.TransferTest"/>
             <class name="tests.BillPayTest"/>
+            <class name="tests.ApiBalanceTest"/>
         </classes>
     </test>
 </suite>
