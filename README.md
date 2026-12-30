@@ -9,6 +9,8 @@ UI test automation framework for the [ParaBank](https://parabank.parasoft.com/pa
 - Selenium WebDriver 4.27
 - TestNG 7.10 (groups, DataProviders, parallel execution)
 - GitHub Actions (CI, headless Chrome)
+- REST Assured (API checks)
+- Jenkins (local CI pipeline via Jenkinsfile)
 
 ## What's covered
 
@@ -43,6 +45,7 @@ Each bug was found by automation and confirmed manually. Its test is tagged `kno
 - **Explicit waits**: handle the app's dynamic page loading
 - **Failure screenshots**: saved automatically when a test fails
 - **Shared test user per class**: reduces load on the public demo site to avoid rate limiting
+- **UI-vs-API validation**: account balance shown in the UI is cross-checked against the ParaBank REST API using REST Assured
 
 ## How to run
 
@@ -57,4 +60,5 @@ mvn test -DsuiteXmlFile=smoke.xml
 HTML report: `target/surefire-reports/index.html`
 
 ## CI
-GitHub Actions runs the **smoke suite on every push** in headless Chrome. The **full suite** runs on demand (Actions → Run workflow), because the public demo site rate-limits CI servers. The TestNG report and any failure screenshots are uploaded as artifacts.
+- **GitHub Actions** runs the smoke suite on every push (headless Chrome). The full suite runs on demand, because the public demo site rate-limits CI servers.
+- **Jenkins** runs the same smoke suite through a `Jenkinsfile` (Pipeline as code), with JUnit test results and the HTML report archived.
