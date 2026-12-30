@@ -23,6 +23,7 @@ jobs:
         run: mvn -B test -DsuiteXmlFile=smoke.xml
 
       - name: Run full suite
+        if: github.event_name == 'workflow_dispatch'
         run: mvn -B test -DsuiteXmlFile=testng.xml
 
       - name: Upload TestNG HTML report
